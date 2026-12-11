@@ -117,3 +117,57 @@ function renderizar(dados) {
     total.textContent = dados.length;
     aplicarFiltros();
 }
+
+// R06 - Evento único de clique na lista
+lista.addEventListener("click", function(event) {
+
+    const botao = event.target.closest("button");
+
+    if (!botao || !lista.contains(botao)) {
+        return;
+    }
+
+    const card = botao.closest(".card");
+
+    if (!card) {
+        return;
+    }
+
+    const id = Number(card.dataset.id);
+    const acao = botao.dataset.acao;
+
+    // Remove o jogo
+    if (acao === "remover") {
+
+        itens = itens.filter(item => item.id !== id);
+
+        mostrarMensagem(
+            "Jogo removido com sucesso!",
+            "sucesso"
+        );
+
+    }
+
+    // Alterna o favorito
+    else if (acao === "alternar") {
+
+        const item = itens.find(item => item.id === id);
+
+        if (item) {
+            item.favorito = !item.favorito;
+
+            mostrarMensagem(
+                item.favorito
+                    ? "Jogo adicionado aos favoritos!"
+                    : "Jogo removido dos favoritos!",
+                "sucesso"
+            );
+        }
+
+    } else {
+        return;
+    }
+
+    salvarItens(itens);
+    renderizar(itens);
+});
