@@ -28,3 +28,25 @@ function carregarItens() {
     return null;
   }
 }
+
+
+function lerCookie(nome) {
+  const cookies = document.cookie.split("; ");
+
+  for (const cookie of cookies) {
+    const [chave, ...resto] = cookie.split("=");
+
+    if (chave === nome) {
+      return decodeURIComponent(resto.join("="));
+    }
+  }
+
+  return null;
+}
+
+function gravarCookie(nome, valor, dias) {
+  const dataExpiracao = new Date();
+  dataExpiracao.setTime(dataExpiracao.getTime() + dias * 24 * 60 * 60 * 1000);
+
+  document.cookie = `${nome}=${encodeURIComponent(valor)}; expires=${dataExpiracao.toUTCString()}; path=/; SameSite=Lax`;
+}
